@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Management Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Login Container -->
+    <div id="login-container" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-glow"></div>
+                <h1>PlacementHub</h1>
+                <p>Enterprise Placement & Career Tracking Portal</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" placeholder="e.g. manoj@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            
+            <div class="login-info">
+                <span class="info-icon">ℹ</span>
+                <p>Default Admin credentials preseeded:<br><strong>manoj@gmail.com / manoj123</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Application Wrapper -->
+    <div id="app-container" class="app-container hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">PH</div>
+                <span class="brand-name">PlacementHub</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="#students" class="nav-item" data-tab="students">
+                    <span class="nav-icon">🎓</span> Students
+                </a>
+                <a href="#departments" class="nav-item" data-tab="departments">
+                    <span class="nav-icon">🏛️</span> Departments & Batches
+                </a>
+                <a href="#companies" class="nav-item" data-tab="companies">
+                    <span class="nav-icon">🏢</span> Companies & Criteria
+                </a>
+                <a href="#drives" class="nav-item" data-tab="drives">
+                    <span class="nav-icon">📅</span> Drives & Calendar
+                </a>
+                <a href="#shortlisting" class="nav-item" data-tab="shortlisting">
+                    <span class="nav-icon">🎯</span> Auto Shortlist
+                </a>
+                <a href="#ai-jd" class="nav-item" data-tab="ai-jd">
+                    <span class="nav-icon">✨</span> AI JD Assistant
+                </a>
+                <a href="#leaderboard" class="nav-item" data-tab="leaderboard">
+                    <span class="nav-icon">🏆</span> Leaderboard
+                </a>
+                <a href="#import" class="nav-item" data-tab="import">
+                    <span class="nav-icon">📤</span> Bulk Import
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name" id="display-username">Manoj</div>
+                        <div class="user-role" id="display-role">Administrator</div>
+                    </div>
+                </div>
+                <button id="btn-logout" class="btn-logout" title="Log Out">
+                    🚪 Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="search-bar-container">
+                    <!-- Global Search Placeholder -->
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="global-search" placeholder="Quick search students or companies...">
+                </div>
+                <div class="topbar-actions">
+                    <span class="current-date" id="live-date">June 19, 2026</span>
+                    <button class="btn btn-secondary btn-icon" id="btn-refresh-data" title="Refresh Database Statistics">🔄</button>
+                </div>
+            </header>
+
+            <!-- SECTION: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-content active">
+                <div class="content-header">
+                    <h1>Overview Analytics</h1>
+                    <p>Real-time updates on recruitment statistics, placement ratios, and upcoming drives.</p>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper blue">👥</div>
+                        <div class="stat-details">
+                            <h3>Total Candidates</h3>
+                            <div class="stat-value" id="stat-total-students">0</div>
+                            <p class="stat-desc">Registered student profiles</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper emerald">✓</div>
+                        <div class="stat-details">
+                            <h3>Placed Candidates</h3>
+                            <div class="stat-value" id="stat-placed-students">0</div>
+                            <p class="stat-desc" id="stat-placed-rate">0% Placement Rate</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper purple">💼</div>
+                        <div class="stat-details">
+                            <h3>Average Package</h3>
+                            <div class="stat-value" id="stat-avg-package">0.0 LPA</div>
+                            <p class="stat-desc">For placed candidates</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper gold">📅</div>
+                        <div class="stat-details">
+                            <h3>Upcoming Drives</h3>
+                            <div class="stat-value" id="stat-upcoming-drives">0</div>
+                            <p class="stat-desc">Scheduled within next month</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dual Layout Analytics -->
+                <div class="dashboard-layout">
+                    <!-- Active Placements Timeline -->
+                    <div class="card card-wide">
+                        <div class="card-header">
+                            <h2>Recent Placement Activity</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="dashboard-recent-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Roll Number</th>
+                                            <th>Student Name</th>
+                                            <th>Company</th>
+                                            <th>Package (LPA)</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically generated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yellow Status Awaiting Result Approvals -->
+                    <div class="card card-narrow">
+                        <div class="card-header">
+                            <h2>Yellow Status Review <span class="badge badge-warning" id="yellow-count-badge">0</span></h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-desc">Candidates awaiting results (Pending Result). Approve overrides to allow eligibility for other packages.</p>
+                            <div class="yellow-status-list" id="yellow-status-list">
+                                <!-- Dynamically generated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: STUDENTS PROFILE MANAGEMENT -->
+            <section id="tab-students" class="tab-content">
+                <div class="content-header-actions">
+                    <div>
+                        <h1>Student Candidate Management</h1>
+                        <p>Complete academic profiles, performance scores, resume archives, and readiness states.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-student-modal">＋ Add Student</button>
+                </div>
+
+                <!-- Filters Panel -->
+                <div class="card filter-panel">
+                    <div class="filter-grid">
+                        <div class="form-group">
+                            <label>Search Query</label>
+                            <input type="text" id="filter-student-query" placeholder="Name or Roll Number...">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select id="filter-student-dept">
+                                <option value="">All Departments</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Training Batch</label>
+                            <select id="filter-student-batch">
+                                <option value="">All Batches</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Backlogs</label>
+                            <input type="number" id="filter-student-backlogs" placeholder="No limit" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Min CGPA</label>
+                            <input type="number" id="filter-student-cgpa" placeholder="Minimum" min="0" max="10" step="0.1">
+                        </div>
+                        <div class="form-group form-actions-align">
+                            <button class="btn btn-secondary" id="btn-reset-filters">Clear</button>
+                            <button class="btn btn-primary" id="btn-apply-filters">Apply Filters</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Table Card -->
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table" id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Full Name</th>
+                                    <th>Dept</th>
+                                    <th>Batch</th>
+                                    <th>CGPA</th>
+                                    <th>Backlogs</th>
+                                    <th>Readiness Score</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamically generated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: DEPARTMENTS & BATCHES -->
+            <section id="tab-departments" class="tab-content">
+                <div class="content-header-actions">
+                    <div>
+                        <h1>Academic Organization</h1>
+                        <p>Track student counts and enrollment data across departments and specialized training batches.</p>
+                    </div>
+                    <div class="dual-buttons">
+                        <button class="btn btn-secondary" id="btn-add-dept-modal">＋ Add Dept</button>
+                        <button class="btn btn-primary" id="btn-add-batch-modal">＋ Add Batch</button>
+                    </div>
+                </div>
+
+                <div class="academic-grid">
+                    <!-- Department Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Registered Departments</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="depts-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Code</th>
+                                            <th>Department Name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically generated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batch Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Training Batches</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="batches-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Batch Name</th>
+                                            <th>Passing Year</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically generated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: COMPANIES & CRITERIA -->
+            <section id="tab-companies" class="tab-content">
+                <div class="content-header-actions">
+                    <div>
+                        <h1>Corporate Criteria Configurator</h1>
+                        <p>Configure recruitment constraints (CGPA, backlog limit, attendance metrics, required skills, and batch priorities).</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-company-modal">＋ Add Company & Rules</button>
+                </div>
+
+                <div class="grid-companies" id="companies-grid-container">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </section>
+
+            <!-- SECTION: PLACEMENT DRIVES & CALENDAR -->
+            <section id="tab-drives" class="tab-content">
+                <div class="content-header-actions">
+                    <div>
+                        <h1>Placement Drives & Schedules</h1>
+                        <p>Manage and track upcoming recruitment drives, eligibility rules, and packages.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-drive-modal">＋ Schedule Drive</button>
+                </div>
+
+                <div class="drives-layout">
+                    <!-- Drives List -->
+                    <div class="card card-wide">
+                        <div class="card-header">
+                            <h2>Registered Drives</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="drives-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Company</th>
+                                            <th>Drive Title</th>
+                                            <th>Drive Date</th>
+                                            <th>Salary Package</th>
+                                            <th>Min CGPA</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically generated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Card -->
+                    <div class="card card-narrow">
+                        <div class="card-header">
+                            <h2>Drive Calendar</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="calendar-list" id="calendar-timeline">
+                                <!-- Dynamically generated timeline -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: AUTO SHORTLISTING & EXPORTS -->
+            <section id="tab-shortlisting" class="tab-content">
+                <div class="content-header">
+                    <h1>Auto Student Shortlisting</h1>
+                    <p>Select an upcoming placement drive to automatically filter eligible students matching corporate criteria.</p>
+                </div>
+
+                <div class="card">
+                    <div class="shortlist-selectors">
+                        <div class="form-group select-drive-group">
+                            <label for="shortlist-drive-select">Select Drive</label>
+                            <select id="shortlist-drive-select" class="form-control">
+                                <option value="">-- Choose Active Drive --</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="btn-run-shortlist">Generate Shortlist</button>
+                    </div>
+                </div>
+
+                <!-- Shortlist Results -->
+                <div id="shortlist-results-container" class="hidden">
+                    <div class="card result-meta-card">
+                        <div class="result-details">
+                            <h2 id="result-drive-title">Software Engineer Drive</h2>
+                            <p id="result-company-name">Google India</p>
+                            <div id="result-criteria-tags" class="criteria-tags">
+                                <!-- Criteria summary tags -->
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-secondary" id="btn-download-pdf">📥 Download PDF</button>
+                            <button class="btn btn-success" id="btn-download-excel">📥 Download Excel</button>
+                        </div>
+                    </div>
+
+                    <!-- List of Candidates -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Shortlisted Candidates (Prioritized and Ranked)</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table" id="shortlist-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 40px;"><input type="checkbox" id="chk-shortlist-all" checked></th>
+                                            <th>Rank</th>
+                                            <th>Roll Number</th>
+                                            <th>Name</th>
+                                            <th>Department</th>
+                                            <th>Training Batch</th>
+                                            <th>CGPA</th>
+                                            <th>Readiness Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamically generated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: AI JOB DESCRIPTION ASSISTANT -->
+            <section id="tab-ai-jd" class="tab-content">
+                <div class="content-header">
+                    <h1>AI-Based Job Description Analysis</h1>
+                    <p>Leverage AI models to generate descriptions and parse incoming JDs for student eligibility shortlists.</p>
+                </div>
+
+                <div class="ai-assistant-grid">
+                    <!-- JD Extraction Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Extract Eligibility from JD Text</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="ai-jd-input">Paste Company Job Description</label>
+                                <textarea id="ai-jd-input" rows="12" placeholder="Paste the full job description text here, including requirements, qualifications, CGPA limit, allowed branches, backlogs rules, etc."></textarea>
+                            </div>
+                            <button class="btn btn-primary btn-block" id="btn-ai-extract">Analyze & Parse Criteria</button>
+                        </div>
+                    </div>
+
+                    <!-- Extraction Output Card -->
+                    <div class="card" id="ai-output-card">
+                        <div class="card-header">
+                            <h2>Extracted System Parameters</h2>
+                        </div>
+                        <div class="card-body">
+                            <div id="ai-loading" class="ai-loader hidden">
+                                <div class="spinner"></div>
+                                <p>AI is processing text. Extracting eligibility parameters...</p>
+                            </div>
+                            
+                            <div id="ai-results-form" class="ai-results-form">
+                                <p class="section-desc">Verify extracted metrics and click "Save Company Rules" to save to the system.</p>
+                                
+                                <div class="form-group">
+                                    <label for="ai-company-name">Company Name</label>
+                                    <input type="text" id="ai-company-name" placeholder="Company Name">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-6">
+                                        <label for="ai-min-cgpa">Min CGPA</label>
+                                        <input type="number" id="ai-min-cgpa" step="0.1" value="7.0">
+                                    </div>
+                                    <div class="form-group col-6">
+                                        <label for="ai-backlogs">Allowed Backlogs</label>
+                                        <input type="number" id="ai-backlogs" value="0">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ai-min-attendance">Min Attendance Percentage</label>
+                                    <input type="number" id="ai-min-attendance" value="75">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ai-required-skills">Extracted Skills (Comma separated)</label>
+                                    <input type="text" id="ai-required-skills" value="Java, Spring Boot, SQL">
+                                </div>
+                                
+                                <button class="btn btn-success btn-block" id="btn-ai-save-company">Save Company Rules</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: LEADERBOARDS -->
+            <section id="tab-leaderboard" class="tab-content">
+                <div class="content-header">
+                    <h1>Placement Readiness Leaderboard</h1>
+                    <p>Interactive student rankings sorted dynamically by their Placement Readiness score.</p>
+                </div>
+
+                <div class="card filter-panel">
+                    <div class="filter-grid-leaderboard">
+                        <div class="form-group">
+                            <label>Filter by Department</label>
+                            <select id="leaderboard-dept">
+                                <option value="">All Departments</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Filter by Training Batch</label>
+                            <select id="leaderboard-batch">
+                                <option value="">All Batches</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-actions-align">
+                            <button class="btn btn-primary" id="btn-load-leaderboard">Compute Rankings</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table" id="leaderboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Training Batch</th>
+                                    <th>Readiness Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamically generated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: BULK IMPORT -->
+            <section id="tab-import" class="tab-content">
+                <div class="content-header">
+                    <h1>Bulk Student Profile Import</h1>
+                    <p>Load multiple student records instantly using Excel (.xlsx) spreadsheets.</p>
+                </div>
+
+                <div class="import-layout">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Excel File Upload</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="import-form">
+                                <div class="form-group">
+                                    <label for="import-batch-select">Select Default Training Batch</label>
+                                    <select id="import-batch-select" required>
+                                        <option value="">-- Choose Batch --</option>
+                                    </select>
+                                    <small class="form-help">Uploaded students will be assigned to this training batch.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="import-file">Upload Spreadsheet (.xlsx)</label>
+                                    <div class="file-upload-dropzone">
+                                        <input type="file" id="import-file" accept=".xlsx" required>
+                                        <div class="drop-text">Drag & drop file or click to browse</div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Start Batch Import</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Excel Template Structure</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-desc">Ensure your Excel file contains a header row, followed by columns in the following exact order:</p>
+                            
+                            <ol class="import-instructions">
+                                <li><strong>Roll Number</strong> (Unique identifier, e.g. 22CSE01)</li>
+                                <li><strong>First Name</strong> (e.g. Manoj)</li>
+                                <li><strong>Last Name</strong> (e.g. Kumar)</li>
+                                <li><strong>Email Address</strong> (e.g. manoj@gmail.com)</li>
+                                <li><strong>Phone Number</strong> (e.g. 9876543210)</li>
+                                <li><strong>CGPA</strong> (Decimal format out of 10.0, e.g. 8.4)</li>
+                                <li><strong>Department Code</strong> (Matches CSE, IT, AIDS, ECE, EEE, e.g. CSE)</li>
+                            </ol>
+
+                            <div class="template-preview">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>RollNo</th>
+                                            <th>First</th>
+                                            <th>Last</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>CGPA</th>
+                                            <th>Dept</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>22CSE01</td>
+                                            <td>Aditya</td>
+                                            <td>Sharma</td>
+                                            <td>aditya@mail.com</td>
+                                            <td>9999988888</td>
+                                            <td>8.7</td>
+                                            <td>CSE</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: ADD STUDENT -->
+    <div id="modal-student" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="close-student-modal">&times;</span>
+            <h2 id="student-modal-title">Register New Student</h2>
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="student-roll">Roll Number</label>
+                        <input type="text" id="student-roll" required>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="student-email">Email</label>
+                        <input type="email" id="student-email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="student-firstname">First Name</label>
+                        <input type="text" id="student-firstname" required>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="student-lastname">Last Name</label>
+                        <input type="text" id="student-lastname" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="student-phone">Phone</label>
+                        <input type="text" id="student-phone">
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="student-cgpa">CGPA</label>
+                        <input type="number" id="student-cgpa" step="0.01" min="0" max="10" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="student-dept-select">Department</label>
+                        <select id="student-dept-select" required></select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="student-batch-select">Training Batch</label>
+                        <select id="student-batch-select" required></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="student-backlogs">Backlogs</label>
+                        <input type="number" id="student-backlogs" min="0" value="0">
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="student-status-select">Placement Status</label>
+                        <select id="student-status-select">
+                            <option value="UNPLACED">UNPLACED</option>
+                            <option value="APPLIED">APPLIED</option>
+                            <option value="SHORTLISTED">SHORTLISTED</option>
+                            <option value="SELECTED">SELECTED</option>
+                            <option value="PLACED">PLACED</option>
+                            <option value="REJECTED">REJECTED</option>
+                            <option value="WAITING_FOR_RESULT">WAITING_FOR_RESULT</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Additional dynamic attributes when editing: skills & scores -->
+                <div id="edit-student-extra-fields" class="hidden">
+                    <hr>
+                    <h3>Add Skill</h3>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <input type="text" id="new-skill-name" placeholder="Skill e.g. Java">
+                        </div>
+                        <div class="form-group col-4">
+                            <select id="new-skill-level">
+                                <option value="BEGINNER">BEGINNER</option>
+                                <option value="INTERMEDIATE">INTERMEDIATE</option>
+                                <option value="EXPERT">EXPERT</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-2">
+                            <button type="button" class="btn btn-secondary btn-block" id="btn-add-student-skill">Add</button>
+                        </div>
+                    </div>
+                    
+                    <h3>Record Test Score</h3>
+                    <div class="form-row">
+                        <div class="form-group col-4">
+                            <input type="text" id="new-score-name" placeholder="Coding/Aptitude">
+                        </div>
+                        <div class="form-group col-3">
+                            <input type="number" id="new-score-val" placeholder="Score">
+                        </div>
+                        <div class="form-group col-3">
+                            <input type="number" id="new-score-max" placeholder="Max">
+                        </div>
+                        <div class="form-group col-2">
+                            <button type="button" class="btn btn-secondary btn-block" id="btn-add-student-score">Log</button>
+                        </div>
+                    </div>
+
+                    <h3>Mark Training Attendance</h3>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <select id="new-att-status">
+                                <option value="PRESENT">PRESENT</option>
+                                <option value="ABSENT">ABSENT</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-6">
+                            <button type="button" class="btn btn-secondary btn-block" id="btn-add-student-att">Mark Present/Absent</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-student">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-student">Save Details</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD DEPARTMENT -->
+    <div id="modal-dept" class="modal">
+        <div class="modal-content modal-sm">
+            <span class="modal-close" id="close-dept-modal">&times;</span>
+            <h2>Create Department</h2>
+            <form id="dept-form">
+                <div class="form-group">
+                    <label for="dept-code">Department Code (e.g. CSE)</label>
+                    <input type="text" id="dept-code" required>
+                </div>
+                <div class="form-group">
+                    <label for="dept-name">Department Name (e.g. Computer Science)</label>
+                    <input type="text" id="dept-name" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-dept">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD BATCH -->
+    <div id="modal-batch" class="modal">
+        <div class="modal-content modal-sm">
+            <span class="modal-close" id="close-batch-modal">&times;</span>
+            <h2>Create Training Batch</h2>
+            <form id="batch-form">
+                <div class="form-group">
+                    <label for="batch-name">Batch Name (e.g. SDE0)</label>
+                    <input type="text" id="batch-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="batch-year">Passing Year</label>
+                    <input type="number" id="batch-year" value="2026" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-batch">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Batch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD COMPANY & RULES -->
+    <div id="modal-company" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="close-company-modal">&times;</span>
+            <h2>Configure Company & Shortlist Rules</h2>
+            <form id="company-form">
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="company-name">Company Name</label>
+                        <input type="text" id="company-name" required>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="company-industry">Industry Domain</label>
+                        <input type="text" id="company-industry" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="company-website">Website URL</label>
+                        <input type="text" id="company-website">
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="company-email">Contact Email</label>
+                        <input type="email" id="company-email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-12">
+                        <label for="company-package">Salary Package (LPA)</label>
+                        <input type="number" id="company-package" step="0.1" placeholder="e.g. 12.0">
+                    </div>
+                </div>
+                
+                <hr>
+                <h3>Auto-Shortlisting Rules</h3>
+                
+                <div class="form-row">
+                    <div class="form-group col-4">
+                        <label for="company-min-cgpa">Minimum CGPA</label>
+                        <input type="number" id="company-min-cgpa" step="0.1" value="7.0">
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="company-backlogs">Max Backlogs Allowed</label>
+                        <input type="number" id="company-backlogs" value="0">
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="company-attendance">Min Attendance (%)</label>
+                        <input type="number" id="company-attendance" value="75">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Eligible Departments</label>
+                    <div class="checkbox-grid" id="company-depts-checkboxes">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="company-skills">Required Skills (Comma separated list)</label>
+                    <input type="text" id="company-skills" placeholder="Java, Spring Boot, SQL">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-company">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Company & Criteria</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD DRIVE -->
+    <div id="modal-drive" class="modal">
+        <div class="modal-content modal-sm">
+            <span class="modal-close" id="close-drive-modal">&times;</span>
+            <h2>Schedule Recruitment Drive</h2>
+            <form id="drive-form">
+                <div class="form-group">
+                    <label for="drive-company-select">Company</label>
+                    <select id="drive-company-select" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="drive-title">Job Profile Title</label>
+                    <input type="text" id="drive-title" placeholder="e.g. Associate Software Engineer" required>
+                </div>
+                <div class="form-group">
+                    <label for="drive-date">Drive Date</label>
+                    <input type="date" id="drive-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="drive-package">Annual Compensation (LPA)</label>
+                    <input type="number" id="drive-package" step="0.1" value="6.0" required>
+                </div>
+                <div class="form-group">
+                    <label for="drive-cgpa">Minimum CGPA (Fallback)</label>
+                    <input type="number" id="drive-cgpa" step="0.1" value="6.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="drive-status">Status</label>
+                    <select id="drive-status">
+                        <option value="UPCOMING">UPCOMING</option>
+                        <option value="ONGOING">ONGOING</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-drive">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Schedule Drive</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS Logic Script -->
+    <script src="index.js"></script>
+</body>
+</html>
